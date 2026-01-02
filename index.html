@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narrative R&D Lab: Strategic Reset & 2026-2028 Vision</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 0 2rem;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            color: #667eea;
+            white-space: nowrap;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .do-dont-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .do-card {
+            background: #d4edda;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .dont-card {
+            background: #f8d7da;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .do-card h4, .dont-card h4 {
+            margin-bottom: 1rem;
+        }
+
+        .do-card h4 {
+            color: #155724;
+        }
+
+        .dont-card h4 {
+            color: #721c24;
+        }
+
+        .do-card li:before {
+            color: #28a745;
+        }
+
+        .dont-card li:before {
+            content: "✗";
+            color: #dc3545;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            color: #856404;
+        }
+
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .pattern-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 3px solid #764ba2;
+        }
+
+        .pattern-item strong {
+            color: #764ba2;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .workstream-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .workstream-table th {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .workstream-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .workstream-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .timeline-item {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-item h4 {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            border-radius: 6px 6px 0 0;
+            text-align: center;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-item li {
+            padding: 0.3rem 0;
+            font-size: 0.9rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-card .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .accordion {
+            margin: 1rem 0;
+        }
+
+        .accordion-item {
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .accordion-header {
+            background: #f8f9fa;
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: #e9ecef;
+        }
+
+        .accordion-content {
+            padding: 1rem;
+            display: none;
+        }
+
+        .accordion-content.active {
+            display: block;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+
+        .accordion-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .cta-box h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .do-dont-grid, .timeline {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Narrative R&D Lab</h1>
+        <p>Strategic Reset & 2026-2028 Vision</p>
+        <p style="font-size: 0.9rem; margin-top: 1rem;">Internal Strategy Memo for Leadership Review — Draft for Discussion</p>
+    </div>
+
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#overview" class="nav-link">Overview</a>
+            <a href="#what-we-do" class="nav-link">What We Do</a>
+            <a href="#background" class="nav-link">Background</a>
+            <a href="#reset" class="nav-link">The Reset</a>
+            <a href="#workstreams" class="nav-link">Workstreams</a>
+            <a href="#metrics" class="nav-link">Success Metrics</a>
+            <a href="#timeline" class="nav-link">Timeline</a>
+            <a href="#next-steps" class="nav-link">Next Steps</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="overview" class="section">
+            <h2>Overview</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8;">The Narrative R&D Lab was launched to raise the narrative strategy capacity of the economic mobility field by building the infrastructure needed to develop, test, and disseminate narrative change strategies at scale. After one year of implementation, we've learned something critical: <strong>the field doesn't need more content conclusions—it needs a reliable system for testing whether narrative strategies actually work in real media environments.</strong></p>
+            
+            <p style="margin-top: 1rem; font-size: 1.1rem;">This memo proposes a strategic reset that sharpens our focus on building that system in a way the field can see, use, and replicate.</p>
+
+            <div class="overview-grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <h4>1. What We've Learned</h4>
+                    <p>Names where narrative experiments succeed and fail in real media environments</p>
+                </div>
+                <div class="card">
+                    <h4>2. The Reframe</h4>
+                    <p>Positions our core contribution around experimentation infrastructure rather than content production</p>
+                </div>
+                <div class="card">
+                    <h4>3. The Vision</h4>
+                    <p>Proposes a focused 2026-2028 vision that makes this system legible, usable, and durable</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="what-we-do" class="section">
+            <h2>What We Do</h2>
+            
+            <div class="card">
+                <h4>The Lab operates as narrative experimentation infrastructure:</h4>
+                <ul>
+                    <li><strong>Research-driven hypothesis generation</strong> — We translate audience insights and media behavior patterns into testable narrative strategies</li>
+                    <li><strong>Bridge between advocacy goals and media realities</strong> — We surface tradeoffs and constraints before campaigns launch, not after</li>
+                    <li><strong>Shared experimentation engine</strong> — We produce learning, tools, and diagnostic processes that practitioners outside Harmony can reuse</li>
+                </ul>
+            </div>
+
+            <div class="do-dont-grid">
+                <div class="do-card">
+                    <h4>✓ What We Offer</h4>
+                    <ul>
+                        <li>Live narrative experiments: 4-6 campaigns per year</li>
+                        <li>Reusable tools: Brief templates, diagnostic frameworks</li>
+                        <li>Process documentation: Case studies showing what worked and what didn't</li>
+                        <li>Community of Practice: Support for 8-10 field partners</li>
+                        <li>Publication ladder: Monthly nuggets, quarterly pieces, annual essays</li>
+                    </ul>
+                </div>
+                <div class="dont-card">
+                    <h4>✗ What We Don't Do</h4>
+                    <ul>
+                        <li>Produce definitive narrative frameworks before we have evidence</li>
+                        <li>Run comprehensive landscape scans unless tied to experiments</li>
+                        <li>Conduct large-scale surveys unless they generate testable hypotheses</li>
+                        <li>Support one-off partnerships that don't contribute to learning</li>
+                        <li>Host passive convenings focused on presentation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="background" class="section">
+            <h2>Strategy Overview</h2>
+            
+            <h3>Background: The Original Design</h3>
+            <p>After years of investment in narrative research, the EMO field still lacked the ability to develop, test, and disseminate narrative change strategies at scale. The Lab was designed to close that gap through a three-phase capability transfer model:</p>
+
+            <div class="overview-grid" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <h4>Phase 1: We Do It</h4>
+                    <p>Harmony runs full campaigns while developing reusable workflows, tools, and feedback systems</p>
+                </div>
+                <div class="card">
+                    <h4>Phase 2: They Do It With Assistance</h4>
+                    <p>Field partners lead campaigns with Harmony support, proving the curriculum across contexts</p>
+                </div>
+                <div class="card">
+                    <h4>Phase 3: They Train Others</h4>
+                    <p>Field members train new practitioners independently while Harmony documents and completes the framework</p>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 2rem;">
+                <strong>Our theory of change?</strong> If we build reliable infrastructure for testing narrative strategies in real media environments, and equip field practitioners with the tools and diagnostic capacity to run their own experiments, then the EMO field will shift from message-first thinking toward evidence-based narrative practice—ultimately building more effective campaigns and sustainable narrative power.
+            </div>
+
+            <h3>What We Built in Year One</h3>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Live Experiments & Partnerships</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Campaign experiments with BuzzFeed and Accelerate Change</li>
+                            <li>Platform-specific audience footprint mapping</li>
+                            <li>Octant-level analysis of media diets related to money, labor, and economic mobility</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Research & Data Infrastructure</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Omnibus surveys generating field-relevant data</li>
+                            <li>Internal analytic capacity to code narrative patterns across platforms</li>
+                            <li>Systematic approaches to tracking narrative presence and engagement</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Knowledge Assets</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Published target narrative piece</li>
+                            <li>Internal charters and definitions</li>
+                            <li>Literature review reframed into editorial beats</li>
+                            <li>Early campaign case studies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Now What? Where the Real Learning Emerged</h3>
+            <p><strong>The most consequential learning from year one accumulated on the process side, not the content side.</strong></p>
+
+            <div class="pattern-grid">
+                <div class="pattern-item">
+                    <strong>Pattern 1</strong>
+                    Reaching an audience ≠ moving an audience — Platform reach and persuasive impact require different strategies
+                </div>
+                <div class="pattern-item">
+                    <strong>Pattern 2</strong>
+                    Platform audiences and power audiences rarely overlap — Creating unavoidable tradeoffs
+                </div>
+                <div class="pattern-item">
+                    <strong>Pattern 3</strong>
+                    Message-like arguments fail in story-optimized formats — Narrative strategy requires understanding media formats
+                </div>
+                <div class="pattern-item">
+                    <strong>Pattern 4</strong>
+                    Narrative effects vary by audience capacity — Not just belief
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Case in point: Campaign 1</strong><br>
+                Successfully reached hiring-manager audiences and generated strong engagement, but attitude shifts concentrated in already-sympathetic segments. This wasn't a content failure—it was a demonstration of why narrative certainty breaks down in live media environments. The real win was learning how to diagnose these mismatches early and adjust strategy accordingly.
+            </div>
+        </section>
+
+        <section id="reset" class="section">
+            <h2>The Strategic Reset</h2>
+            
+            <h3>Why This Reset, Why Now</h3>
+            <div class="overview-grid">
+                <div class="card">
+                    <h4>Portfolio Transition</h4>
+                    <p>Gates' transition creates a natural moment to clarify direction and establish clear working relationships with new program officers</p>
+                </div>
+                <div class="card">
+                    <h4>Lack of Clarity</h4>
+                    <p>Lab lacks external visibility and internal clarity about its core value proposition, limiting impact</p>
+                </div>
+                <div class="card">
+                    <h4>Field Conditions</h4>
+                    <p>Message-first thinking persists while the gap between narrative strategy and media reality has widened</p>
+                </div>
+                <div class="card">
+                    <h4>Universal Applicability</h4>
+                    <p>Opportunity to prove the model works by shifting experimental focus to education/AI narratives</p>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 2rem; background: #d1ecf1; border-left-color: #0c5460;">
+                <strong style="color: #0c5460;">Strategic Shift: EMO to Education/AI</strong><br><br>
+                Beginning in 2026, the Lab will shift its primary experimental focus to education and AI narratives. This isn't an abandonment of EMO work, but a strategic decision to stress-test whether our experimentation system actually transfers across contexts. If our tools and diagnostic frameworks work in both EMO and education/AI, we've demonstrated the model's true value: reusable infrastructure, not domain-specific content.<br><br>
+                <strong style="color: #0c5460;">Why education/AI?</strong> Narratives are forming in real time, tradeoffs mirror EMO patterns, and success expands our relevance to broader stakeholder groups.
+            </div>
+
+            <h3>The Reframe</h3>
+            <div class="cta-box">
+                <h3>The Narrative R&D Lab is experimentation infrastructure, not a content production shop.</h3>
+                <p style="margin-top: 1rem; font-size: 1.1rem;">Our value isn't in declaring "this is the right narrative." It's in building the capacity to test narratives rigorously and learn from what happens.</p>
+            </div>
+
+            <div class="overview-grid">
+                <div class="card">
+                    <h4>Process Documentation</h4>
+                    <p>"Here's how we tested this hypothesis and what we learned" is more valuable than "here's the narrative you should use"</p>
+                </div>
+                <div class="card">
+                    <h4>Value Failure</h4>
+                    <p>"Here's what we tested and why it didn't work" generates as much learning as "here's what worked"</p>
+                </div>
+                <div class="card">
+                    <h4>Build Tools</h4>
+                    <p>Templates, diagnostic frameworks, evaluation protocols that others can adapt and use</p>
+                </div>
+                <div class="card">
+                    <h4>Measure Differently</h4>
+                    <p>Can others now run their own tests more effectively than before?</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="workstreams" class="section">
+            <h2>2026-2028 Workstreams</h2>
+            
+            <table class="workstream-table">
+                <thead>
+                    <tr>
+                        <th>Experiments</th>
+                        <th>Tools & Learning</th>
+                        <th>Field Transfer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Strategies:</strong> Run focused narrative experiments that test specific hypotheses with real audiences</td>
+                        <td><strong>Strategies:</strong> Document process and develop reusable frameworks that lower barriers to experimentation</td>
+                        <td><strong>Strategies:</strong> Steward Community of Practice toward active experimentation and independent capability</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Activities:</strong><br>
+                            • 4-6 campaigns/year with 2-3 media partners<br>
+                            • Pre-registered hypotheses<br>
+                            • Document diagnostic process<br>
+                            • Build case studies
+                        </td>
+                        <td>
+                            <strong>Activities:</strong><br>
+                            • Monthly "nuggets" (500-800 words)<br>
+                            • Quarterly thematic pieces (2-3K words)<br>
+                            • Annual methodology essays (5K+ words)<br>
+                            • Brief templates, diagnostic frameworks
+                        </td>
+                        <td>
+                            <strong>Activities:</strong><br>
+                            • Quarterly CoP convenings<br>
+                            • Recruit 8-10 practitioner partners<br>
+                            • Support partners running experiments<br>
+                            • Document their experiments
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>How the Reset Braids These Workstreams Together</h3>
+            <div class="overview-grid">
+                <div class="card">
+                    <h4>Clear Positioning</h4>
+                    <p>As experimentation infrastructure (not content research) gives practitioners a specific value proposition</p>
+                </div>
+                <div class="card">
+                    <h4>Publication Ladder</h4>
+                    <p>Forces us to articulate process clearly enough for others to follow</p>
+                </div>
+                <div class="card">
+                    <h4>CoP Shift</h4>
+                    <p>From passive consumption to active experimentation builds real transfer</p>
+                </div>
+                <div class="card">
+                    <h4>Process Documentation</h4>
+                    <p>Values failure as much as success, building field legitimacy for experimentation</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="metrics" class="section">
+            <h2>Success Metrics</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;"><strong>By end of 2028, the Lab should credibly answer: "Does this model work?"</strong></p>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="number">12-18</span>
+                    <span class="label">Documented experiments showing patterns</span>
+                </div>
+                <div class="metric-card">
+                    <span class="number">15-20</span>
+                    <span class="label">CoP member experiments using Lab methodology</span>
+                </div>
+                <div class="metric-card">
+                    <span class="number">5+</span>
+                    <span class="label">Organizations outside Harmony using Lab tools</span>
+                </div>
+                <div class="metric-card">
+                    <span class="number">51</span>
+                    <span class="label">Publication outputs (nuggets, pieces, essays)</span>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 2rem; background: #f8d7da; border-left-color: #721c24;">
+                <strong style="color: #721c24;">What Would Cause Us to Change Course:</strong><br><br>
+                • No discernible patterns after 10-12 experiments<br>
+                • Practitioners can't/won't adopt tools<br>
+                • Bridge model proves too resource-intensive<br>
+                • Gates/field stakeholders signal value proposition isn't landing
+            </div>
+        </section>
+
+        <section id="timeline" class="section">
+            <h2>Draft Timeline</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Q1-Q2 2026<br>BUILD PHASE</h4>
+                    <ul>
+                        <li>• Finalize reset with team</li>
+                        <li>• Present to Gates</li>
+                        <li>• Recruit CoP cohort</li>
+                        <li>• Run 2 experiments</li>
+                        <li>• Develop core tools</li>
+                        <li>• Launch monthly nuggets</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h4>Q3-Q4 2026</h4>
+                    <ul>
+                        <li>• Run 2 experiments</li>
+                        <li>• Refine tools based on usage</li>
+                        <li>• First quarterly thematic piece</li>
+                        <li>• CoP quarterly convenings begin</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h4>2027<br>SCALE PHASE</h4>
+                    <ul>
+                        <li>• Run 4-6 experiments</li>
+                        <li>• CoP partners run parallel experiments</li>
+                        <li>• Refine tools based on field usage</li>
+                        <li>• Expand publication rhythm</li>
+                        <li>• Annual methodology essay</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h4>2028<br>TRANSFER PHASE</h4>
+                    <ul>
+                        <li>• Run 4-6 experiments</li>
+                        <li>• Document methodology comprehensively</li>
+                        <li>• Evaluate model sustainability</li>
+                        <li>• Annual methodology essay</li>
+                        <li>• Plan for post-grant continuation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="next-steps" class="section">
+            <h2>What We Need From Leadership</h2>
+            
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>1. Does this reframe resonate?</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Does "experimentation infrastructure" address concerns about clarity and value?</li>
+                            <li>Is this a compelling story for Gates?</li>
+                            <li>Does it distinguish us in the field?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>2. What's our risk tolerance?</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Visibility vs. depth of experimentation?</li>
+                            <li>Documenting failures as prominently as successes?</li>
+                            <li>Transparency with Gates about the pivot?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>3. What resources are realistic?</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Staffing/capacity adjustments needed?</li>
+                            <li>Essential vs. nice-to-have partnerships?</li>
+                            <li>Budget flexibility for media partnerships and CoP support?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>4. How should we socialize this?</span>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Who weighs in before we finalize? (Jon, Elsie, Kasia, others?)</li>
+                            <li>Forum for team input?</li>
+                            <li>When/how to communicate to Gates?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Proposed Next Steps</h3>
+            <div class="card">
+                <ul style="list-style: decimal; padding-left: 2rem;">
+                    <li><strong>[Date]:</strong> Incorporate leadership feedback</li>
+                    <li><strong>[Date]:</strong> Socialize with Jon, Elsie, Kasia; collect input</li>
+                    <li><strong>[Date]:</strong> Finalize internal agreement</li>
+                    <li><strong>[Date]:</strong> Draft 2-page external memo for Gates</li>
+                    <li><strong>[Date]:</strong> Present to Gates, establish shared expectations</li>
+                    <li><strong>[Date]:</strong> Develop detailed workplan with milestones</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.accordion-icon');
+            
+            content.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active state
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
